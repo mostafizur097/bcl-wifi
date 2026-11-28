@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.DeveloperBoard
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Radar
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Terminal
@@ -95,6 +96,15 @@ fun DashboardScreen(
             accent = accents.cyan,
             route = NrRoute.Wifi,
             testTag = "dashboard_card_wifi_analysis"
+        ),
+        DashboardModuleCardSpec(
+            title = "WiFi Scanner",
+            subtitle = "ConnectivityManager interfaces & live available AP list",
+            statusBadge = t.transportLabel,
+            icon = Icons.Filled.Radar,
+            accent = accents.blue,
+            route = NrRoute.WiFiScanner,
+            testTag = "dashboard_card_wifi_scanner"
         ),
         DashboardModuleCardSpec(
             title = "ESP32 Management",

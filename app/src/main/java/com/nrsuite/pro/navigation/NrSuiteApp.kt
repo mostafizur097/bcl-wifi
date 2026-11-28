@@ -88,6 +88,8 @@ import com.nrsuite.pro.terminal.TerminalViewModel
 import com.nrsuite.pro.tools.ToolsHubScreen
 import com.nrsuite.pro.wifi.WifiScreen
 import com.nrsuite.pro.wifi.WifiViewModel
+import com.nrsuite.pro.wifiscanner.WiFiScannerScreen
+import com.nrsuite.pro.wifiscanner.WiFiScannerViewModel
 import kotlinx.coroutines.launch
 
 private data class NavDestinationSpec(
@@ -138,6 +140,7 @@ fun NrSuiteApp(container: AppContainer) {
                     TerminalViewModel::class.java -> TerminalViewModel(container) as T
                     LogsViewModel::class.java -> LogsViewModel(container) as T
                     SettingsViewModel::class.java -> SettingsViewModel(container) as T
+                    WiFiScannerViewModel::class.java -> WiFiScannerViewModel(container) as T
                     else -> throw IllegalArgumentException("Unknown ViewModel: ${modelClass.name}")
                 }
             }
@@ -154,7 +157,8 @@ fun NrSuiteApp(container: AppContainer) {
         }
     }
 
-    val isSubTool = currentDestination?.hasRoute<NrRoute.PcapInspector>() == true ||
+    val isSubTool = currentDestination?.hasRoute<NrRoute.WiFiScanner>() == true ||
+        currentDestination?.hasRoute<NrRoute.PcapInspector>() == true ||
         currentDestination?.hasRoute<NrRoute.IrLibrary>() == true ||
         currentDestination?.hasRoute<NrRoute.FirmwareManager>() == true ||
         currentDestination?.hasRoute<NrRoute.Sensors>() == true ||
@@ -163,6 +167,7 @@ fun NrSuiteApp(container: AppContainer) {
     val currentTitle = when {
         currentDestination?.hasRoute<NrRoute.Home>() == true -> "NRSuite PRO"
         currentDestination?.hasRoute<NrRoute.Wifi>() == true -> "Wi-Fi Recon & Defense"
+        currentDestination?.hasRoute<NrRoute.WiFiScanner>() == true -> "WiFi Scanner"
         currentDestination?.hasRoute<NrRoute.Ble>() == true -> "BLE Scanner & GATT"
         currentDestination?.hasRoute<NrRoute.Devices>() == true -> "ESP32 Devices & Serial"
         currentDestination?.hasRoute<NrRoute.Tools>() == true -> "Security Toolkit"
@@ -316,7 +321,20 @@ fun NrSuiteApp(container: AppContainer) {
                     ) {
                         composable<NrRoute.Home> {
                             val vm: DashboardViewModel = viewModel(factory = factory)
-                            DashboardScreen(vm, onNavigate = { navigateTopLevel(it) })
+                            DashboardScreen(
+                                viewModel = vm,
+                                onNavigate = { route ->
+                                    if (AllNineDestinations.any { it.route == route }) {
+                                        navigateTopLevel(route)
+                                    } else {
+                                        navController.navigate(route) { launchSingleTop = true }
+                                    }
+                                }
+                            )
+                        }
+                        composable<NrRoute.WiFiScanner> {
+                            val vm: WiFiScannerViewModel = viewModel(factory = factory)
+                            WiFiScannerScreen(vm)
                         }
                         composable<NrRoute.Wifi> {
                             val vm: WifiViewModel = viewModel(factory = factory)

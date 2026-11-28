@@ -13,7 +13,8 @@ sealed interface NrRoute {
     @Serializable data object Roadmap : NrRoute
     @Serializable data object Settings : NrRoute
 
-    // Tool sub-destinations launched from Tools hub
+    // Sub-destinations
+    @Serializable data object WiFiScanner : NrRoute
     @Serializable data object PcapInspector : NrRoute
     @Serializable data object IrLibrary : NrRoute
     @Serializable data object FirmwareManager : NrRoute
