@@ -1,0 +1,6 @@
+{
+  "name": "NRSuite PRO",
+  "description": "Portable wireless security research and ESP32 device management toolkit with passive WiFi/BLE analysis, PCAP inspection, IR library, firmware verification, sensors, and verified SSH terminal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
