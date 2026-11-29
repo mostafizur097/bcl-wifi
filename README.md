@@ -11,6 +11,7 @@ NRSuite PRO is a modular, rootless Android wireless security research and ESP32 
 - `com.nrsuite.pro.data` — Room database (`RuntimeLogEntity`, `TrustedNetworkEntity`, `BleDeviceHistoryEntity`, `IrRemoteEntity`, `SshProfileEntity`, `SessionHistoryEntity`), DataStore preferences, and repositories.
 - `com.nrsuite.pro.dashboard` — Live Wi-Fi, BLE, Internet, USB/ESP32, Battery, App Uptime, Hardware Capability Matrix, and Recent Logs.
 - `com.nrsuite.pro.wifi` — Passive 2.4/5 GHz Wi-Fi reconnaissance, channel density chart, side-by-side comparison, Trusted BSSID baseline, passive Rogue AP & WPS advisories, and offline JSON report export.
+- `com.nrsuite.pro.wifiscanner` — `ConnectivityManager` OS network interface inspector (`NetworkCallback`, `NetworkCapabilities`, `LinkProperties`) paired with nearby Wi-Fi access-point scanning.
 - `com.nrsuite.pro.ble` — BLE advertisement scanner, passive tracker privacy alerts, GATT service/characteristic inspector, and Room device history.
 - `com.nrsuite.pro.devices` — USB Host serial transceiver (CDC-ACM, CP210x, CH340, FTDI), ESP32/S2/S3/C3/C5 discovery, `0xAA55` CRC16-CCITT framing protocol, heartbeat, and Serial Monitor.
 - `com.nrsuite.pro.pcap` — Offline binary `.pcap` / `.pcapng` parser, protocol distribution statistics, and metadata report export.
@@ -29,22 +30,23 @@ NRSuite PRO is a modular, rootless Android wireless security research and ESP32 
 - `TRANSMIT_IR` — Optional built-in Android `ConsumerIrManager` transmission (only when hardware exists and user authorizes).
 - Zero broad storage permissions (`READ_EXTERNAL_STORAGE` / `READ_MEDIA_*`); all user files use Android Storage Access Framework (`OpenDocument` / `CreateDocument`).
 
-## Build & Testing
+## Build, ZIP Export & Signed Release APK
 
-1. Open the project in **Android Studio** (AGP 9.1+, JDK 17+).
+1. Export the project as ZIP (or open the root directory directly) in **Android Studio** (AGP 9.1+, JDK 17+).
 2. Build Debug APK:
    ```bash
    ./gradlew assembleDebug
    ```
    Output APK: `app/build/outputs/apk/debug/app-debug.apk`
-3. Build Release APK:
-   Configure signing environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`) and run:
+3. Build Signed Release APK:
+   Use **Android Studio → Build → Generate Signed App Bundle / APK → APK**, or configure signing environment variables (`KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_PASSWORD`) and run:
    ```bash
    ./gradlew assembleRelease
    ```
-4. Run local JVM & Robolectric unit tests:
+   Output Signed APK: `app/build/outputs/apk/release/app-release.apk`
+4. Run local JVM domain unit tests:
    ```bash
-   ./gradlew :app:testDebugUnitTest
+   ./gradlew :app:testDebugUnitTest --tests "com.nrsuite.pro.NrSuiteDomainTests"
    ```
 
 ## Troubleshooting
